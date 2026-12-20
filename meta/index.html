@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectando Instagram · Setha Subidas</title>
+<link rel="icon" href="../logo-seta.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="../"><img src="../logo-seta.png" alt="La seta de Setha"></a>
+    <div><h1>Conectando Instagram</h1><p class="sub">Setha Subidas</p></div>
+  </header>
+  <p id="msg">Pasando la autorización a Setha Subidas…</p>
+  <p><a href="../privacidad.html">Política de privacidad</a></p>
+</main>
+<script>
+// Meta vuelve aquí con ?code=… tras iniciar sesión. Se lo pasa a la herramienta local (subir_ig.py autorizar),
+// que escucha en este mismo ordenador; el código no sale de él ni se guarda en esta página.
+(function () {
+  var q = location.search;
+  if (!/[?&](code|error)=/.test(q)) { document.getElementById('msg').textContent = 'Esta página solo se usa al conectar Instagram con Setha Subidas.'; return; }
+  location.replace('http://localhost:8765/meta' + q);
+  setTimeout(function () {
+    document.getElementById('msg').textContent = 'No se pudo pasar la autorización a la herramienta: tiene que estar esperando en este ordenador.';
+  }, 4000);
+})();
+</script>
+</body>
+</html>
